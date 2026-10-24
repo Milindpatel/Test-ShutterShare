@@ -1,6 +1,5 @@
 <!DOCTYPE HTML>
-
-<html>
+<html lang="en">
 	<head>
 		<title>Test 2</title>
 		<meta charset="utf-8" />
@@ -27,7 +26,7 @@
 
 					<h3>Enter the value for Test 2</h3>
 
-					<form action="#" method="post">
+					<form>
 					
 						<div class="field">
 							<textarea name="test2Text" id="test2Text" rows="6" placeholder="Enter the value"></textarea>
@@ -43,58 +42,27 @@
 			</section>
 
 		
+		<!-- Footer -->
+			<footer id="footer">
+				<div class="inner">
+					<div class="copyright">Design: <a href="https://templated.co/">TEMPLATED</a> (CC BY 3.0)</div>
+				</div>
+			</footer>
+
 		<!-- Scripts -->
 			<script src="assets/js/jquery.min.js"></script>
 			<script src="assets/js/skel.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
 
+			<script src="assets/js/challenges.js"></script>
 			<script>
 			function check() {
-
-				try {
-					var val = document.getElementById('test2Text').value;
-
-					var buy = 0;
-					var sell = 0;
-					var nb = 0;
-					var sb = "";
-
-					var orderArrays = val.split(",");
-					for (order of orderArrays)
-					{
-						order = order.trim();
-						var orderSplit = order.split(" ");
-
-							/** orderSplit[0].indexOf(' ') >= 0) = false if string has not whitespace
-								(orderSplit[1].indexOf('.') === -1) = true if string does not have dot(period)
-							**/
-
-							// console.log( !(orderSplit[0].indexOf(' ') >= 0) && orderSplit[1].indexOf('.') === -1 && orderSplit[2].indexOf('.') !== -1 &&  (orderSplit[3] == "B" || orderSplit[3] == "S"))
-						
-								if( !(orderSplit[0].indexOf(' ') >= 0) && orderSplit[1].indexOf('.') === -1 && orderSplit[2].indexOf('.') !== -1 &&  (orderSplit[3] == "B" || orderSplit[3] == "S")){
-									if(orderSplit[3] == "B"){
-										buy = Number(orderSplit[1]) *  Number(orderSplit[2]) + buy;
-									} else if (orderSplit[3] == "S"){
-										sell = Number(orderSplit[1]) *  Number(orderSplit[2]) + sell;
-									}
-								}else{
-									nb++;
-									if(nb == 1){
-									}
-									sb =  sb + order + " ;";
-								}
-													
-					}
-
-					document.getElementById('outputTest2').innerText = "Buy: " + buy + " Sell: " + sell+ "; Badly formed " + nb + ": " + sb
-
-				}
-				catch(err) {
-					document.getElementById('outputTest2').innerText = "Please Enter correctly and try again";
-				}
-					
-				}
+				var val = document.getElementById('test2Text').value;
+				document.getElementById('outputTest2').textContent = val.trim()
+					? Challenges.balanceStatements(val)
+					: 'Please enter one or more orders, e.g. GOOG 300 542.0 B, AAPL 50 145.0 S';
+			}
 			</script>
 
 	</body>
